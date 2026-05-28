@@ -1,0 +1,168 @@
+/* augur · codex (the saved inscriptions) */
+
+.codex-panel {
+  width: min(1080px, 94vw);
+  height: min(720px, 90vh);
+}
+
+.codex-search {
+  flex: 1;
+  max-width: 320px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-warm);
+  background: rgba(7, 9, 15, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: var(--radius-1);
+  transition:
+    border-color var(--dur-quick),
+    box-shadow var(--dur-quick);
+}
+
+.codex-search::placeholder {
+  color: var(--ink-fade);
+}
+
+.codex-search:focus {
+  outline: none;
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.12), var(--glow-gold);
+}
+
+.codex-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--pad-5);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--pad-4);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.18) transparent;
+}
+
+.codex-card {
+  position: relative;
+  display: grid;
+  gap: var(--pad-3);
+  padding: var(--pad-4);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 26, 44, 0.6),
+    rgba(7, 9, 15, 0.6)
+  );
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--radius-2);
+  cursor: pointer;
+  transition:
+    transform var(--dur-quick) var(--ease-soft),
+    border-color var(--dur-quick) var(--ease-soft),
+    box-shadow var(--dur-quick) var(--ease-soft);
+}
+
+.codex-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), var(--glow-gold);
+}
+
+.codex-card-sigil {
+  aspect-ratio: 1;
+  width: 96px;
+  margin: 0 auto;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 50%;
+  padding: 4px;
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 175, 55, 0.05) 0%,
+    transparent 70%
+  );
+}
+
+.codex-card-sigil svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.codex-card-name {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink-warm);
+  text-align: center;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.codex-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-cool);
+  text-transform: uppercase;
+}
+
+.codex-card-id {
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.codex-card-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-soft);
+}
+
+.codex-card:hover .codex-card-actions {
+  opacity: 1;
+}
+
+.codex-card-action {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-cool);
+  border-radius: var(--radius-1);
+  background: rgba(7, 9, 15, 0.85);
+}
+
+.codex-card-action:hover {
+  color: var(--ink-warm);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.codex-card-action.danger:hover {
+  color: var(--ember);
+  background: rgba(195, 74, 54, 0.12);
+}
+
+.codex-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink-fade);
+  padding: var(--pad-7);
+}
+
+/* an inscription, when read */
+
+.codex-card .codex-card-resonance {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--celadon);
+  text-align: center;
+  text-transform: uppercase;
+}

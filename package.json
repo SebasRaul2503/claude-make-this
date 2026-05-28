@@ -1,0 +1,26 @@
+{
+  "name": "augur",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AUGUR — a code divination console. Paste any code. Receive an augury.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "serve": "npx --yes serve -l 8080 .",
+    "dev": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "divination",
+    "static-analysis",
+    "code-review",
+    "interactive",
+    "local-first",
+    "no-build",
+    "es-modules",
+    "indexeddb",
+    "svg",
+    "generative"
+  ],
+  "author": "the augur",
+  "license": "MIT"
+}

@@ -1,0 +1,373 @@
+/* augur · the scroll (augury readout) */
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.18) transparent;
+  padding: var(--pad-5) var(--pad-6);
+  position: relative;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.18);
+  border-radius: 4px;
+}
+
+.scroll-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  gap: var(--pad-4);
+  color: var(--ink-fade);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.empty-sigil {
+  width: 220px;
+  height: 220px;
+  color: rgba(212, 175, 55, 0.32);
+  animation:
+    sigil-rotate 80s linear infinite,
+    sigil-pulse 6s ease-in-out infinite;
+}
+
+.empty-sigil svg {
+  width: 100%;
+  height: 100%;
+}
+
+.empty-line {
+  margin: 0;
+  font-size: 22px;
+  color: var(--ink-cool);
+  letter-spacing: 0.05em;
+}
+
+.empty-hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink-fade);
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+/* the augury */
+
+.augury {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--pad-6);
+  align-items: start;
+}
+
+.augury-sigil-cell {
+  display: grid;
+  gap: var(--pad-4);
+  position: sticky;
+  top: 0;
+}
+
+.sigil-frame {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 50%;
+  padding: 8px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(212, 175, 55, 0.05) 0%,
+      transparent 70%
+    );
+  box-shadow:
+    inset 0 0 24px rgba(212, 175, 55, 0.05),
+    0 0 28px rgba(0, 0, 0, 0.4);
+  animation: sigil-frame-in var(--dur-long) var(--ease-soft);
+}
+
+.sigil-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sigil-frame::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px dashed rgba(212, 175, 55, 0.16);
+  border-radius: 50%;
+  animation: rotate-cw 90s linear infinite;
+}
+
+.sigil-id {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ink-cool);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sigil-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--ink-warm);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.sigil-aspect {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.augury-text-cell {
+  display: grid;
+  gap: var(--pad-5);
+}
+
+/* prophecy text */
+
+.prophecy {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.42;
+  color: var(--bone);
+  letter-spacing: 0.005em;
+  font-weight: 400;
+}
+
+.prophecy::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.2em;
+  float: left;
+  line-height: 0.9;
+  padding: 6px 8px 0 0;
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(212, 175, 55, 0.4);
+  font-weight: 500;
+}
+
+.prophecy em {
+  color: var(--ink-warm);
+  font-style: italic;
+}
+
+.prophecy .reveal {
+  opacity: 0;
+  animation: reveal-in 1.4s var(--ease-soft) forwards;
+}
+
+.prophecy .reveal {
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.prophecy-stanza + .prophecy-stanza {
+  margin-top: var(--pad-4);
+}
+
+.attribution {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ink-cool);
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.attribution::before {
+  content: "— ";
+  color: var(--gold);
+}
+
+/* vital signs */
+
+.vitals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--pad-3);
+  padding: var(--pad-4) 0;
+  border-top: var(--hairline);
+}
+
+.vital {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px var(--pad-3);
+  padding: 12px;
+  background: rgba(20, 26, 44, 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.08);
+  border-radius: var(--radius-1);
+  transition:
+    border-color var(--dur-quick),
+    background var(--dur-quick);
+}
+
+.vital:hover {
+  border-color: rgba(212, 175, 55, 0.22);
+  background: rgba(20, 26, 44, 0.6);
+}
+
+.vital-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-warm);
+  letter-spacing: 0.02em;
+}
+
+.vital-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--gold);
+  font-feature-settings: "tnum";
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+.vital-bar {
+  grid-column: 1 / -1;
+  height: 2px;
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 1px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.vital-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+  border-radius: 1px;
+  width: 0;
+  animation: bar-fill 1.8s var(--ease-glide) forwards;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+}
+
+.vital-gloss {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-cool);
+}
+
+/* omens (special observations) */
+
+.omens {
+  display: grid;
+  gap: 8px;
+}
+
+.omen {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: var(--pad-3);
+  padding: 10px 14px;
+  background: rgba(195, 74, 54, 0.05);
+  border-left: 2px solid rgba(195, 74, 54, 0.5);
+  border-radius: 0 var(--radius-1) var(--radius-1) 0;
+}
+
+.omen.benign {
+  background: rgba(111, 163, 154, 0.05);
+  border-left-color: rgba(111, 163, 154, 0.6);
+}
+
+.omen.benign .omen-mark {
+  color: var(--celadon);
+}
+
+.omen-mark {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ember);
+  text-align: center;
+}
+
+.omen-text {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-dim);
+}
+
+.omen-text em {
+  color: var(--ink-warm);
+  font-style: italic;
+}
+
+/* the verdict — a closing line */
+
+.verdict {
+  padding: var(--pad-5) 0 0;
+  border-top: var(--hairline);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-cool);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.verdict::before {
+  content: "⌖ ";
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* the channeling state */
+
+.channeling {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  gap: var(--pad-4);
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-align: center;
+}
+
+.channeling-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-top-color: var(--gold);
+  animation: spin 1.6s linear infinite;
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
+}
+
+.channeling-text {
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--bone);
+}
+
+.channeling-step {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-cool);
+  min-height: 1.2em;
+}

@@ -1,0 +1,75 @@
+/* augur · design tokens */
+
+:root {
+  /* palette · the midnight observatory */
+  --abyss: #07090f;
+  --night: #0a0e1a;
+  --night-soft: #0e1322;
+  --shore: #141a2c;
+  --tide: #1a2240;
+  --gold: #d4af37;
+  --gold-soft: #b8962f;
+  --gold-dim: rgba(212, 175, 55, 0.45);
+  --gold-trace: rgba(212, 175, 55, 0.14);
+  --ember: #c34a36;
+  --ember-soft: #8a3424;
+  --celadon: #6fa39a;
+  --bone: #f5e6d3;
+  --bone-dim: rgba(245, 230, 211, 0.7);
+  --ink: #cdd6e3;
+  --ink-warm: #ead4a8;
+  --ink-cool: #8a93a8;
+  --ink-fade: #555c70;
+  --shadow: rgba(0, 0, 0, 0.6);
+
+  /* type */
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    monospace;
+  --font-serif: "Cormorant Garamond", "EB Garamond", Cambria, Georgia, serif;
+
+  /* rhythm */
+  --pad-1: 4px;
+  --pad-2: 8px;
+  --pad-3: 12px;
+  --pad-4: 16px;
+  --pad-5: 24px;
+  --pad-6: 32px;
+  --pad-7: 48px;
+  --pad-8: 64px;
+
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 14px;
+  --radius-4: 22px;
+
+  --hairline: 1px solid rgba(212, 175, 55, 0.14);
+  --hairline-cool: 1px solid rgba(205, 214, 227, 0.06);
+
+  /* motion */
+  --ease-soft: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-glide: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --ease-step: cubic-bezier(0.85, 0, 0.15, 1);
+
+  --dur-instant: 80ms;
+  --dur-quick: 180ms;
+  --dur-soft: 320ms;
+  --dur-long: 720ms;
+  --dur-epic: 1400ms;
+
+  /* glow */
+  --glow-gold:
+    0 0 12px rgba(212, 175, 55, 0.25), 0 0 32px rgba(212, 175, 55, 0.1);
+  --glow-ember: 0 0 14px rgba(195, 74, 54, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-quick: 0ms;
+    --dur-soft: 0ms;
+    --dur-long: 0ms;
+    --dur-epic: 0ms;
+  }
+}
